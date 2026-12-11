@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CheckMyRamPrice — DDR4 &amp; DDR5 Price Index for PC &amp; Laptop</title>
+  <meta name="description" content="Independent DDR4 and DDR5 memory price tracker for Desktop PC (UDIMM) and Laptop (SO-DIMM), featuring 90-day going-up price trajectories and live kit floors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <input class="theme-checkbox" type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+  <div class="page-canvas">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="CheckMyRamPrice Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="pin"></span>
+          <span class="pin"></span>
+          <span class="pin"></span>
+        </span>
+        <span class="brand-text">
+          <strong>CheckMyRamPrice</strong>
+          <small>DDR4 &amp; DDR5 Index · PC &amp; Laptop</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#price-chart">Going-Up Chart</a>
+        <a href="#pc-vs-laptop">PC vs Laptop</a>
+        <a href="#kit-tracker">Kit Tracker</a>
+        <a href="#architecture-guide">Specs &amp; Supply</a>
+      </nav>
+
+      <div class="header-meta">
+        <label for="theme-toggle" class="theme-switch" title="Switch between Light and Dark mode">
+          <span class="theme-opt theme-opt-light">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            Light
+          </span>
+          <span class="theme-opt theme-opt-dark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            Dark
+          </span>
+        </label>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Snapshot · Nov 28, 2026
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">INDEPENDENT MEMORY LEDGER · INSPIRED BY RAMRADAR</p>
+          <h1>DDR4 &amp; DDR5 memory prices are climbing across PCs and laptops.</h1>
+          <p class="hero-lead">
+            Track real street prices per gigabyte for both <strong>Desktop PC (288-pin UDIMM)</strong> and
+            <strong>Laptop (260/262-pin SO-DIMM)</strong> modules. No fake retailer "was" discounts—only
+            90-day trajectories and verified kit floors.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#price-chart">Explore Going-Up Chart</a>
+            <a class="btn btn-outline" href="#pc-vs-laptop">Compare PC vs Laptop</a>
+          </div>
+
+          <div class="hero-kpis" aria-label="Key market floor indicators">
+            <article class="kpi-tile kpi-pc-ddr5">
+              <span class="kpi-label">PC · DDR5 32GB Floor</span>
+              <strong class="kpi-value">$420.99</strong>
+              <span class="kpi-sub">Patriot Viper Venom 6000 · <em class="up-tag">▲ +27.7%</em></span>
+            </article>
+            <article class="kpi-tile kpi-pc-ddr4">
+              <span class="kpi-label">PC · DDR4 32GB Floor</span>
+              <strong class="kpi-value">$180.87</strong>
+              <span class="kpi-sub">Crucial DDR4 2400 · <em class="up-tag">▲ +23.7%</em></span>
+            </article>
+            <article class="kpi-tile kpi-laptop-ddr5">
+              <span class="kpi-label">Laptop · DDR5 64GB Floor</span>
+              <strong class="kpi-value">$749.00</strong>
+              <span class="kpi-sub">G.SKILL Ripjaws 4800 · <em class="up-tag">▲ +34.5%</em></span>
+            </article>
+            <article class="kpi-tile kpi-laptop-ddr4">
+              <span class="kpi-label">Laptop · DDR4 16GB SO-DIMM</span>
+              <strong class="kpi-value">$8.75/GB</strong>
+              <span class="kpi-sub">Kingston ValueRAM ($139.99) · <em class="up-tag">▲ +18.6%</em></span>
+            </article>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="visual-frame">
+            <img src="images/hero-memory-modules.jpg" alt="Side-by-side comparison of a desktop PC UDIMM memory stick and a compact laptop SO-DIMM memory stick on a clean surface">
+            <div class="visual-badges">
+              <span class="chip chip-pc">PC · 288-Pin UDIMM</span>
+              <span class="chip chip-laptop">Laptop · 262-Pin SO-DIMM</span>
+            </div>
+          </div>
+          <figcaption>
+            <span>557 tracked kits across 6 retailers</span>
+            <span>Price per GB index: Aug 31 – Nov 27, 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Primary Focus: Interactive Going-Up Chart (Pure CSS Radio Tabs) -->
+    <section id="price-chart" class="chart-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">90-DAY GOING-UP TRAJECTORY · $/GB INDEX</p>
+            <h2>RAM Price Escalation: PC &amp; Laptop (DDR4 vs DDR5)</h2>
+          </div>
+          <p class="section-note">
+            Select any category below to inspect its 90-day upward price curve and monthly step escalation.
+          </p>
+        </div>
+
+        <div class="chart-deck">
+          <!-- Pure CSS State Inputs -->
+          <input class="tab-radio" type="radio" name="chart-tab" id="tab-all" checked>
+          <input class="tab-radio" type="radio" name="chart-tab" id="tab-pc-ddr5">
+          <input class="tab-radio" type="radio" name="chart-tab" id="tab-laptop-ddr5">
+          <input class="tab-radio" type="radio" name="chart-tab" id="tab-pc-ddr4">
+          <input class="tab-radio" type="radio" name="chart-tab" id="tab-laptop-ddr4">
+
+          <div class="chart-toolbar">
+            <div class="tab-list" role="tablist" aria-label="Memory category chart selector">
+              <label for="tab-all" class="tab-pill pill-all">Compare All 4</label>
+              <label for="tab-pc-ddr5" class="tab-pill pill-pc5">PC · DDR5</label>
+              <label for="tab-laptop-ddr5" class="tab-pill pill-lap5">Laptop · DDR5</label>
+              <label for="tab-pc-ddr4" class="tab-pill pill-pc4">PC · DDR4</label>
+              <label for="tab-laptop-ddr4" class="tab-pill pill-lap4">Laptop · DDR4</label>
+            </div>
+
+            <div class="chart-legend" aria-label="Chart color legend">
+              <span class="legend-item"><i class="swatch swatch-lap5"></i>Laptop DDR5</span>
+              <span class="legend-item"><i class="swatch swatch-pc5"></i>PC DDR5</span>
+              <span class="legend-item"><i class="swatch swatch-pc4"></i>PC DDR4</span>
+              <span class="legend-item"><i class="swatch swatch-lap4"></i>Laptop DDR4</span>
+            </div>
+          </div>
+
+          <!-- PANEL 1: ALL 4 CURVES COMBINED -->
+          <div class="chart-panel panel-all">
+            <div class="panel-summary">
+              <div class="summary-main">
+                <span class="summary-kicker">ALL TRACKED CATEGORIES · AUG 31 – NOV 27</span>
+                <div class="summary-numbers">
+                  <strong class="big-price">$18.75<small>/GB PC DDR5</small></strong>
+                  <span class="surge-badge">▲ All 4 curves trending up (+18.6% to +34.5%)</span>
+                </div>
+                <p class="summary-meta">557 active retail kits · Move your mouse across the chart to inspect the exact price per GB on each day.</p>
+              </div>
+              <div class="summary-mini-grid">
+                <div class="mini-stat stat-lap5">
+                  <span>Laptop DDR5</span>
+                  <strong>$19.85/GB</strong>
+                  <em>▲ +34.5%</em>
+                </div>
+                <div class="mini-stat stat-pc5">
+                  <span>PC DDR5</span>
+                  <strong>$19.24/GB</strong>
+                  <em>▲ +27.7%</em>
+                </div>
+                <div class="mini-stat stat-pc4">
+                  <span>PC DDR4</span>
+                  <strong>$6.68/GB</strong>
+                  <em>▲ +23.7%</em>
+                </div>
+                <div class="mini-stat stat-lap4">
+                  <span>Laptop DDR4</span>
+                  <strong>$6.05/GB</strong>
+                  <em>▲ +18.6%</em>
+                </div>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg class="trend-svg" viewBox="0 0 840 300" role="img" aria-label="Combined 90-day going-up chart for PC DDR5, Laptop DDR5, PC DDR4, and Laptop DDR4">
+                <defs>
+                  <linearGradient id="grad-lap5-all" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-lap5-top"/>
+                    <stop offset="100%" class="stop-lap5-bottom"/>
+                  </linearGradient>
+                  <linearGradient id="grad-pc5-all" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-pc5-top"/>
+                    <stop offset="100%" class="stop-pc5-bottom"/>
+                  </linearGradient>
+                  <linearGradient id="grad-pc4-all" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-pc4-top"/>
+                    <stop offset="100%" class="stop-pc4-bottom"/>
+                  </linearGradient>
+                </defs>
+
+                <rect x="436" y="28" width="60" height="224" class="surge-band"/>
+                <text x="466" y="20" text-anchor="middle" class="band-label">OCT SURGE</text>
+
+                <line x1="68" y1="28" x2="804" y2="28" class="grid-line"/>
+                <line x1="68" y1="84" x2="804" y2="84" class="grid-line"/>
+                <line x1="68" y1="140" x2="804" y2="140" class="grid-line"/>
+                <line x1="68" y1="196" x2="804" y2="196" class="grid-line"/>
+                <line x1="68" y1="252" x2="804" y2="252" class="grid-axis"/>
+
+                <text x="58" y="32" text-anchor="end" class="axis-text">$21.00</text>
+                <text x="58" y="88" text-anchor="end" class="axis-text">$16.75</text>
+                <text x="58" y="144" text-anchor="end" class="axis-text">$12.50</text>
+                <text x="58" y="200" text-anchor="end" class="axis-text">$8.25</text>
+                <text x="58" y="256" text-anchor="end" class="axis-text">$4.00</text>
+
+                <text x="76" y="276" text-anchor="middle" class="axis-text">Aug 31</text>
+                <text x="196" y="276" text-anchor="middle" class="axis-text">Sep 15</text>
+                <text x="316" y="276" text-anchor="middle" class="axis-text">Sep 29</text>
+                <text x="436" y="276" text-anchor="middle" class="axis-text">Oct 14</text>
+                <text x="564" y="276" text-anchor="middle" class="axis-text">Oct 29</text>
+                <text x="684" y="276" text-anchor="middle" class="axis-text">Nov 13</text>
+                <text x="796" y="276" text-anchor="middle" class="axis-text">Nov 27</text>
+
+                <polygon points="76,110 132,108 196,106 220,104 252,102 316,95 380,93 436,89 468,62 508,58 564,56 628,53 684,50 740,47 796,43 796,252 76,252" fill="url(#grad-lap5-all)"/>
+                <polygon points="76,118 132,114 196,105 220,116 252,103 316,100 380,99 436,98 468,68 508,63 564,61 628,62 684,56 740,55 796,51 796,252 76,252" fill="url(#grad-pc5-all)"/>
+                <polygon points="76,234 132,233 196,232 220,231 252,231 316,229 380,228 436,227 468,225 508,223 564,222 628,221 684,220 740,218 796,217 796,252 76,252" fill="url(#grad-pc4-all)"/>
+
+                <polyline class="line-anim line-lap5" points="76,110 132,108 196,106 220,104 252,102 316,95 380,93 436,89 468,62 508,58 564,56 628,53 684,50 740,47 796,43"/>
+                <polyline class="line-anim line-pc5" points="76,118 132,114 196,105 220,116 252,103 316,100 380,99 436,98 468,68 508,63 564,61 628,62 684,56 740,55 796,51"/>
+                <polyline class="line-anim line-pc4" points="76,234 132,233 196,232 220,231 252,231 316,229 380,228 436,227 468,225 508,223 564,222 628,221 684,220 740,218 796,217"/>
+                <polyline class="line-anim line-lap4" points="76,238 132,237 196,236 220,236 252,235 316,234 380,233 436,232 468,231 508,230 564,229 628,228 684,227 740,226 796,225"/>
+
+                <g class="chart-node node-lap5"><circle cx="796" cy="43" r="5"/><text x="790" y="34" text-anchor="end" class="end-label label-lap5">Laptop DDR5 $19.85</text></g>
+                <g class="chart-node node-pc5"><circle cx="796" cy="51" r="5"/><text x="790" y="69" text-anchor="end" class="end-label label-pc5">PC DDR5 $19.24</text></g>
+                <g class="chart-node node-pc4"><circle cx="796" cy="217" r="5"/><text x="790" y="208" text-anchor="end" class="end-label label-pc4">PC DDR4 $6.68</text></g>
+                <g class="chart-node node-lap4"><circle cx="796" cy="225" r="5"/><text x="790" y="242" text-anchor="end" class="end-label label-lap4">Laptop DDR4 $6.05</text></g>
+
+                <g class="hover-day">
+                  <rect x="68" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="76" y1="28" x2="76" y2="252" class="hover-crosshair"/>
+                  <circle cx="76" cy="110" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="76" cy="118" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="76" cy="234" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="76" cy="238" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="88" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="100" y="52" class="tooltip-date">Aug 31, 2026</text>
+                    <text x="100" y="71" class="tooltip-row row-lap5">Lap DDR5: $14.76/GB</text>
+                    <text x="100" y="88" class="tooltip-row row-pc5">PC  DDR5: $14.20/GB</text>
+                    <text x="100" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.40/GB</text>
+                    <text x="100" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.10/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="104" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="132" y1="28" x2="132" y2="252" class="hover-crosshair"/>
+                  <circle cx="132" cy="108" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="132" cy="114" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="132" cy="233" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="132" cy="237" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="144" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="156" y="52" class="tooltip-date">Sep 07, 2026</text>
+                    <text x="156" y="71" class="tooltip-row row-lap5">Lap DDR5: $14.95/GB</text>
+                    <text x="156" y="88" class="tooltip-row row-pc5">PC  DDR5: $14.48/GB</text>
+                    <text x="156" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.46/GB</text>
+                    <text x="156" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.15/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="164" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="196" y1="28" x2="196" y2="252" class="hover-crosshair"/>
+                  <circle cx="196" cy="106" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="196" cy="105" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="196" cy="232" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="196" cy="236" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="208" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="220" y="52" class="tooltip-date">Sep 15, 2026</text>
+                    <text x="220" y="71" class="tooltip-row row-lap5">Lap DDR5: $15.10/GB</text>
+                    <text x="220" y="88" class="tooltip-row row-pc5">PC  DDR5: $15.18/GB</text>
+                    <text x="220" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.52/GB</text>
+                    <text x="220" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.22/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="208" y="20" width="28" height="240" class="hit-strip"/>
+                  <line x1="220" y1="28" x2="220" y2="252" class="hover-crosshair"/>
+                  <circle cx="220" cy="104" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="220" cy="116" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="220" cy="231" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="220" cy="236" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="232" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="244" y="52" class="tooltip-date">Sep 18, 2026</text>
+                    <text x="244" y="71" class="tooltip-row row-lap5">Lap DDR5: $15.22/GB</text>
+                    <text x="244" y="88" class="tooltip-row row-pc5">PC  DDR5: $14.35/GB</text>
+                    <text x="244" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.56/GB</text>
+                    <text x="244" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.25/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="236" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="252" y1="28" x2="252" y2="252" class="hover-crosshair"/>
+                  <circle cx="252" cy="102" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="252" cy="103" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="252" cy="231" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="252" cy="235" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="264" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="276" y="52" class="tooltip-date">Sep 22, 2026</text>
+                    <text x="276" y="71" class="tooltip-row row-lap5">Lap DDR5: $15.42/GB</text>
+                    <text x="276" y="88" class="tooltip-row row-pc5">PC  DDR5: $15.28/GB</text>
+                    <text x="276" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.61/GB</text>
+                    <text x="276" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.30/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="284" y="20" width="64" height="240" class="hit-strip"/>
+                  <line x1="316" y1="28" x2="316" y2="252" class="hover-crosshair"/>
+                  <circle cx="316" cy="95" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="316" cy="100" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="316" cy="229" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="316" cy="234" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="328" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="340" y="52" class="tooltip-date">Sep 29, 2026</text>
+                    <text x="340" y="71" class="tooltip-row row-lap5">Lap DDR5: $15.90/GB</text>
+                    <text x="340" y="88" class="tooltip-row row-pc5">PC  DDR5: $15.55/GB</text>
+                    <text x="340" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.74/GB</text>
+                    <text x="340" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.38/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="348" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="380" y1="28" x2="380" y2="252" class="hover-crosshair"/>
+                  <circle cx="380" cy="93" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="380" cy="99" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="380" cy="228" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="380" cy="233" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="392" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="404" y="52" class="tooltip-date">Oct 07, 2026</text>
+                    <text x="404" y="71" class="tooltip-row row-lap5">Lap DDR5: $16.08/GB</text>
+                    <text x="404" y="88" class="tooltip-row row-pc5">PC  DDR5: $15.60/GB</text>
+                    <text x="404" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.84/GB</text>
+                    <text x="404" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.46/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="408" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="436" y1="28" x2="436" y2="252" class="hover-crosshair"/>
+                  <circle cx="436" cy="89" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="436" cy="98" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="436" cy="227" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="436" cy="232" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="448" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="460" y="52" class="tooltip-date">Oct 14, 2026</text>
+                    <text x="460" y="71" class="tooltip-row row-lap5">Lap DDR5: $16.35/GB</text>
+                    <text x="460" y="88" class="tooltip-row row-pc5">PC  DDR5: $15.72/GB</text>
+                    <text x="460" y="105" class="tooltip-row row-pc4">PC  DDR4: $5.92/GB</text>
+                    <text x="460" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.54/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="452" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="468" y1="28" x2="468" y2="252" class="hover-crosshair"/>
+                  <circle cx="468" cy="62" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="468" cy="68" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="468" cy="225" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="468" cy="231" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="480" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="492" y="52" class="tooltip-date">Oct 18, 2026</text>
+                    <text x="492" y="71" class="tooltip-row row-lap5">Lap DDR5: $18.42/GB</text>
+                    <text x="492" y="88" class="tooltip-row row-pc5">PC  DDR5: $17.95/GB</text>
+                    <text x="492" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.08/GB</text>
+                    <text x="492" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.62/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="488" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="508" y1="28" x2="508" y2="252" class="hover-crosshair"/>
+                  <circle cx="508" cy="58" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="508" cy="63" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="508" cy="223" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="508" cy="230" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="520" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="532" y="52" class="tooltip-date">Oct 23, 2026</text>
+                    <text x="532" y="71" class="tooltip-row row-lap5">Lap DDR5: $18.75/GB</text>
+                    <text x="532" y="88" class="tooltip-row row-pc5">PC  DDR5: $18.35/GB</text>
+                    <text x="532" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.18/GB</text>
+                    <text x="532" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.70/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="536" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="564" y1="28" x2="564" y2="252" class="hover-crosshair"/>
+                  <circle cx="564" cy="56" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="564" cy="61" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="564" cy="222" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="564" cy="229" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="576" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="588" y="52" class="tooltip-date">Oct 29, 2026</text>
+                    <text x="588" y="71" class="tooltip-row row-lap5">Lap DDR5: $18.90/GB</text>
+                    <text x="588" y="88" class="tooltip-row row-pc5">PC  DDR5: $18.48/GB</text>
+                    <text x="588" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.25/GB</text>
+                    <text x="588" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.76/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="596" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="628" y1="28" x2="628" y2="252" class="hover-crosshair"/>
+                  <circle cx="628" cy="53" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="628" cy="62" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="628" cy="221" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="628" cy="228" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="438" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="450" y="52" class="tooltip-date">Nov 06, 2026</text>
+                    <text x="450" y="71" class="tooltip-row row-lap5">Lap DDR5: $19.12/GB</text>
+                    <text x="450" y="88" class="tooltip-row row-pc5">PC  DDR5: $18.42/GB</text>
+                    <text x="450" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.35/GB</text>
+                    <text x="450" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.83/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="656" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="684" y1="28" x2="684" y2="252" class="hover-crosshair"/>
+                  <circle cx="684" cy="50" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="684" cy="56" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="684" cy="220" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="684" cy="227" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="494" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="506" y="52" class="tooltip-date">Nov 13, 2026</text>
+                    <text x="506" y="71" class="tooltip-row row-lap5">Lap DDR5: $19.35/GB</text>
+                    <text x="506" y="88" class="tooltip-row row-pc5">PC  DDR5: $18.85/GB</text>
+                    <text x="506" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.44/GB</text>
+                    <text x="506" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.90/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="712" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="740" y1="28" x2="740" y2="252" class="hover-crosshair"/>
+                  <circle cx="740" cy="47" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="740" cy="55" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="740" cy="218" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="740" cy="226" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="550" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="562" y="52" class="tooltip-date">Nov 20, 2026</text>
+                    <text x="562" y="71" class="tooltip-row row-lap5">Lap DDR5: $19.58/GB</text>
+                    <text x="562" y="88" class="tooltip-row row-pc5">PC  DDR5: $18.95/GB</text>
+                    <text x="562" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.55/GB</text>
+                    <text x="562" y="122" class="tooltip-row row-lap4">Lap DDR4: $5.98/GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="768" y="20" width="42" height="240" class="hit-strip"/>
+                  <line x1="796" y1="28" x2="796" y2="252" class="hover-crosshair"/>
+                  <circle cx="796" cy="43" r="5.5" class="hover-dot dot-lap5"/>
+                  <circle cx="796" cy="51" r="5.5" class="hover-dot dot-pc5"/>
+                  <circle cx="796" cy="217" r="5.5" class="hover-dot dot-pc4"/>
+                  <circle cx="796" cy="225" r="5.5" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="606" y="34" width="178" height="96" rx="8" class="tooltip-box"/>
+                    <text x="618" y="52" class="tooltip-date">Nov 27, 2026</text>
+                    <text x="618" y="71" class="tooltip-row row-lap5">Lap DDR5: $19.85/GB</text>
+                    <text x="618" y="88" class="tooltip-row row-pc5">PC  DDR5: $19.24/GB</text>
+                    <text x="618" y="105" class="tooltip-row row-pc4">PC  DDR4: $6.68/GB</text>
+                    <text x="618" y="122" class="tooltip-row row-lap4">Lap DDR4: $6.05/GB</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="monthly-bars">
+              <div class="bar-group">
+                <div class="bar-head"><span>Aug 31 Baseline</span><strong>$14.20–$14.76</strong></div>
+                <div class="bar-track"><span class="bar-fill fill-pc5 bar-aug-pc5"></span></div>
+                <div class="bar-track"><span class="bar-fill fill-lap5 bar-aug-lap5"></span></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-head"><span>Sep 29 Climb</span><strong>$15.55–$15.90</strong></div>
+                <div class="bar-track"><span class="bar-fill fill-pc5 bar-sep-pc5"></span></div>
+                <div class="bar-track"><span class="bar-fill fill-lap5 bar-sep-lap5"></span></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-head"><span>Oct 29 Post-Jump</span><strong>$18.48–$18.90</strong></div>
+                <div class="bar-track"><span class="bar-fill fill-pc5 bar-oct-pc5"></span></div>
+                <div class="bar-track"><span class="bar-fill fill-lap5 bar-oct-lap5"></span></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-head"><span>Nov 27 Peak</span><strong>$19.24–$19.85</strong></div>
+                <div class="bar-track"><span class="bar-fill fill-pc5 bar-nov-pc5"></span></div>
+                <div class="bar-track"><span class="bar-fill fill-lap5 bar-nov-lap5"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: PC DDR5 ZOOMED -->
+          <div class="chart-panel panel-pc-ddr5">
+            <div class="panel-summary">
+              <div class="summary-main">
+                <span class="summary-kicker">PC DESKTOP · 288-PIN UDIMM DDR5</span>
+                <div class="summary-numbers">
+                  <strong class="big-price">$18.75<small>/GB</small></strong>
+                  <span class="surge-badge">▲ Up 27.7% since Aug 31</span>
+                </div>
+                <p class="summary-meta">221 Desktop DDR5 kits tracked · Climbed from $14.20/GB on Aug 31 to $19.24/GB on Nov 27.</p>
+              </div>
+              <div class="summary-mini-grid">
+                <div class="mini-stat stat-pc5"><span>90-Day Low</span><strong>$14.20/GB</strong><em>Aug 31</em></div>
+                <div class="mini-stat stat-pc5"><span>Oct Step Jump</span><strong>$17.95/GB</strong><em>Oct 18</em></div>
+                <div class="mini-stat stat-pc5"><span>90-Day High</span><strong>$19.24/GB</strong><em>Nov 27</em></div>
+                <div class="mini-stat stat-pc5"><span>32GB Floor</span><strong>$420.99</strong><em>Patriot 6000</em></div>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg class="trend-svg" viewBox="0 0 840 300" role="img" aria-label="PC Desktop DDR5 90-day going-up chart">
+                <defs>
+                  <linearGradient id="grad-pc5-zoom" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-pc5-top"/>
+                    <stop offset="100%" class="stop-pc5-bottom"/>
+                  </linearGradient>
+                </defs>
+                <rect x="436" y="28" width="60" height="224" class="surge-band"/>
+                <text x="466" y="20" text-anchor="middle" class="band-label">+$2.23/GB JUMP</text>
+
+                <line x1="68" y1="28" x2="804" y2="28" class="grid-line"/>
+                <line x1="68" y1="97" x2="804" y2="97" class="grid-line"/>
+                <line x1="68" y1="166" x2="804" y2="166" class="grid-line"/>
+                <line x1="68" y1="235" x2="804" y2="235" class="grid-line"/>
+                <line x1="68" y1="252" x2="804" y2="252" class="grid-axis"/>
+
+                <text x="58" y="32" text-anchor="end" class="axis-text">$20.00</text>
+                <text x="58" y="101" text-anchor="end" class="axis-text">$18.00</text>
+                <text x="58" y="170" text-anchor="end" class="axis-text">$16.00</text>
+                <text x="58" y="239" text-anchor="end" class="axis-text">$14.00</text>
+
+                <text x="76" y="276" text-anchor="middle" class="axis-text">Aug 31</text>
+                <text x="196" y="276" text-anchor="middle" class="axis-text">Sep 15</text>
+                <text x="316" y="276" text-anchor="middle" class="axis-text">Sep 29</text>
+                <text x="436" y="276" text-anchor="middle" class="axis-text">Oct 14</text>
+                <text x="564" y="276" text-anchor="middle" class="axis-text">Oct 29</text>
+                <text x="684" y="276" text-anchor="middle" class="axis-text">Nov 13</text>
+                <text x="796" y="276" text-anchor="middle" class="axis-text">Nov 27</text>
+
+                <polygon points="76,228 132,218 196,194 220,223 252,191 316,181 380,180 436,175 468,99 508,85 564,80 628,82 684,68 740,64 796,54 796,252 76,252" fill="url(#grad-pc5-zoom)"/>
+                <polyline class="line-anim line-pc5" points="76,228 132,218 196,194 220,223 252,191 316,181 380,180 436,175 468,99 508,85 564,80 628,82 684,68 740,64 796,54"/>
+                <g class="chart-node node-pc5"><circle cx="796" cy="54" r="6"/><text x="790" y="42" text-anchor="end" class="end-label label-pc5">Nov 27 · $19.24/GB</text></g>
+
+                <g class="hover-day">
+                  <rect x="68" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="76" y1="28" x2="76" y2="252" class="hover-crosshair"/>
+                  <circle cx="76" cy="228" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="88" y="170" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="100" y="188" class="tooltip-date">Aug 31, 2026</text>
+                    <text x="100" y="208" class="tooltip-price">$14.20 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="104" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="132" y1="28" x2="132" y2="252" class="hover-crosshair"/>
+                  <circle cx="132" cy="218" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="144" y="160" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="156" y="178" class="tooltip-date">Sep 07, 2026</text>
+                    <text x="156" y="198" class="tooltip-price">$14.48 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="164" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="196" y1="28" x2="196" y2="252" class="hover-crosshair"/>
+                  <circle cx="196" cy="194" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="208" y="136" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="220" y="154" class="tooltip-date">Sep 15, 2026</text>
+                    <text x="220" y="174" class="tooltip-price">$15.18 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="208" y="20" width="28" height="240" class="hit-strip"/>
+                  <line x1="220" y1="28" x2="220" y2="252" class="hover-crosshair"/>
+                  <circle cx="220" cy="223" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="232" y="165" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="244" y="183" class="tooltip-date">Sep 18, 2026</text>
+                    <text x="244" y="203" class="tooltip-price">$14.35 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="236" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="252" y1="28" x2="252" y2="252" class="hover-crosshair"/>
+                  <circle cx="252" cy="191" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="264" y="133" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="276" y="151" class="tooltip-date">Sep 22, 2026</text>
+                    <text x="276" y="171" class="tooltip-price">$15.28 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="284" y="20" width="64" height="240" class="hit-strip"/>
+                  <line x1="316" y1="28" x2="316" y2="252" class="hover-crosshair"/>
+                  <circle cx="316" cy="181" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="328" y="123" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="340" y="141" class="tooltip-date">Sep 29, 2026</text>
+                    <text x="340" y="161" class="tooltip-price">$15.55 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="348" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="380" y1="28" x2="380" y2="252" class="hover-crosshair"/>
+                  <circle cx="380" cy="180" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="392" y="122" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="404" y="140" class="tooltip-date">Oct 07, 2026</text>
+                    <text x="404" y="160" class="tooltip-price">$15.60 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="408" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="436" y1="28" x2="436" y2="252" class="hover-crosshair"/>
+                  <circle cx="436" cy="175" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="448" y="117" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="460" y="135" class="tooltip-date">Oct 14, 2026</text>
+                    <text x="460" y="155" class="tooltip-price">$15.72 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="452" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="468" y1="28" x2="468" y2="252" class="hover-crosshair"/>
+                  <circle cx="468" cy="99" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="480" y="41" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="492" y="59" class="tooltip-date">Oct 18, 2026</text>
+                    <text x="492" y="79" class="tooltip-price">$17.95 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="488" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="508" y1="28" x2="508" y2="252" class="hover-crosshair"/>
+                  <circle cx="508" cy="85" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="520" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="532" y="48" class="tooltip-date">Oct 23, 2026</text>
+                    <text x="532" y="68" class="tooltip-price">$18.35 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="536" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="564" y1="28" x2="564" y2="252" class="hover-crosshair"/>
+                  <circle cx="564" cy="80" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="576" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="588" y="48" class="tooltip-date">Oct 29, 2026</text>
+                    <text x="588" y="68" class="tooltip-price">$18.48 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="596" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="628" y1="28" x2="628" y2="252" class="hover-crosshair"/>
+                  <circle cx="628" cy="82" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="474" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="486" y="48" class="tooltip-date">Nov 06, 2026</text>
+                    <text x="486" y="68" class="tooltip-price">$18.42 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="656" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="684" y1="28" x2="684" y2="252" class="hover-crosshair"/>
+                  <circle cx="684" cy="68" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="530" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="542" y="48" class="tooltip-date">Nov 13, 2026</text>
+                    <text x="542" y="68" class="tooltip-price">$18.85 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="712" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="740" y1="28" x2="740" y2="252" class="hover-crosshair"/>
+                  <circle cx="740" cy="64" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="586" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="598" y="48" class="tooltip-date">Nov 20, 2026</text>
+                    <text x="598" y="68" class="tooltip-price">$18.95 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="768" y="20" width="42" height="240" class="hit-strip"/>
+                  <line x1="796" y1="28" x2="796" y2="252" class="hover-crosshair"/>
+                  <circle cx="796" cy="54" r="6" class="hover-dot dot-pc5"/>
+                  <g class="hover-tooltip">
+                    <rect x="642" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="654" y="48" class="tooltip-date">Nov 27, 2026</text>
+                    <text x="654" y="68" class="tooltip-price">$19.24 / GB</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="monthly-bars">
+              <div class="bar-group"><div class="bar-head"><span>Aug 31</span><strong>$14.20/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc5 bar-z-pc5-1"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Sep 29</span><strong>$15.55/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc5 bar-z-pc5-2"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Oct 29</span><strong>$18.48/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc5 bar-z-pc5-3"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Nov 27</span><strong>$19.24/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc5 bar-z-pc5-4"></span></div></div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: LAPTOP DDR5 ZOOMED -->
+          <div class="chart-panel panel-laptop-ddr5">
+            <div class="panel-summary">
+              <div class="summary-main">
+                <span class="summary-kicker">LAPTOP · 262-PIN SO-DIMM DDR5</span>
+                <div class="summary-numbers">
+                  <strong class="big-price">$19.40<small>/GB</small></strong>
+                  <span class="surge-badge">▲ Up 34.5% since Aug 31</span>
+                </div>
+                <p class="summary-meta">94 Laptop DDR5 SO-DIMM kits tracked · Steepest 90-day climb from $14.76/GB to $19.85/GB.</p>
+              </div>
+              <div class="summary-mini-grid">
+                <div class="mini-stat stat-lap5"><span>90-Day Low</span><strong>$14.76/GB</strong><em>Aug 31</em></div>
+                <div class="mini-stat stat-lap5"><span>Oct Step Jump</span><strong>$18.42/GB</strong><em>Oct 18</em></div>
+                <div class="mini-stat stat-lap5"><span>90-Day High</span><strong>$19.85/GB</strong><em>Nov 27</em></div>
+                <div class="mini-stat stat-lap5"><span>64GB Floor</span><strong>$749.00</strong><em>G.SKILL 4800</em></div>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg class="trend-svg" viewBox="0 0 840 300" role="img" aria-label="Laptop DDR5 SO-DIMM 90-day going-up chart">
+                <defs>
+                  <linearGradient id="grad-lap5-zoom" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-lap5-top"/>
+                    <stop offset="100%" class="stop-lap5-bottom"/>
+                  </linearGradient>
+                </defs>
+                <rect x="436" y="28" width="60" height="224" class="surge-band"/>
+                <text x="466" y="20" text-anchor="middle" class="band-label">SO-DIMM SQUEEZE</text>
+
+                <line x1="68" y1="28" x2="804" y2="28" class="grid-line"/>
+                <line x1="68" y1="97" x2="804" y2="97" class="grid-line"/>
+                <line x1="68" y1="166" x2="804" y2="166" class="grid-line"/>
+                <line x1="68" y1="235" x2="804" y2="235" class="grid-line"/>
+                <line x1="68" y1="252" x2="804" y2="252" class="grid-axis"/>
+
+                <text x="58" y="32" text-anchor="end" class="axis-text">$20.50</text>
+                <text x="58" y="101" text-anchor="end" class="axis-text">$18.50</text>
+                <text x="58" y="170" text-anchor="end" class="axis-text">$16.50</text>
+                <text x="58" y="239" text-anchor="end" class="axis-text">$14.50</text>
+
+                <text x="76" y="276" text-anchor="middle" class="axis-text">Aug 31</text>
+                <text x="196" y="276" text-anchor="middle" class="axis-text">Sep 15</text>
+                <text x="316" y="276" text-anchor="middle" class="axis-text">Sep 29</text>
+                <text x="436" y="276" text-anchor="middle" class="axis-text">Oct 14</text>
+                <text x="564" y="276" text-anchor="middle" class="axis-text">Oct 29</text>
+                <text x="684" y="276" text-anchor="middle" class="axis-text">Nov 13</text>
+                <text x="796" y="276" text-anchor="middle" class="axis-text">Nov 27</text>
+
+                <polygon points="76,226 132,219 196,214 220,210 252,203 316,187 380,180 436,171 468,100 508,88 564,83 628,76 684,68 740,60 796,50 796,252 76,252" fill="url(#grad-lap5-zoom)"/>
+                <polyline class="line-anim line-lap5" points="76,226 132,219 196,214 220,210 252,203 316,187 380,180 436,171 468,100 508,88 564,83 628,76 684,68 740,60 796,50"/>
+                <g class="chart-node node-lap5"><circle cx="796" cy="50" r="6"/><text x="790" y="38" text-anchor="end" class="end-label label-lap5">Nov 27 · $19.85/GB</text></g>
+
+                <g class="hover-day">
+                  <rect x="68" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="76" y1="28" x2="76" y2="252" class="hover-crosshair"/>
+                  <circle cx="76" cy="226" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="88" y="168" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="100" y="186" class="tooltip-date">Aug 31, 2026</text>
+                    <text x="100" y="206" class="tooltip-price">$14.76 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="104" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="132" y1="28" x2="132" y2="252" class="hover-crosshair"/>
+                  <circle cx="132" cy="219" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="144" y="161" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="156" y="179" class="tooltip-date">Sep 07, 2026</text>
+                    <text x="156" y="199" class="tooltip-price">$14.95 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="164" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="196" y1="28" x2="196" y2="252" class="hover-crosshair"/>
+                  <circle cx="196" cy="214" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="208" y="156" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="220" y="174" class="tooltip-date">Sep 15, 2026</text>
+                    <text x="220" y="194" class="tooltip-price">$15.10 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="208" y="20" width="28" height="240" class="hit-strip"/>
+                  <line x1="220" y1="28" x2="220" y2="252" class="hover-crosshair"/>
+                  <circle cx="220" cy="210" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="232" y="152" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="244" y="170" class="tooltip-date">Sep 18, 2026</text>
+                    <text x="244" y="190" class="tooltip-price">$15.22 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="236" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="252" y1="28" x2="252" y2="252" class="hover-crosshair"/>
+                  <circle cx="252" cy="203" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="264" y="145" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="276" y="163" class="tooltip-date">Sep 22, 2026</text>
+                    <text x="276" y="183" class="tooltip-price">$15.42 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="284" y="20" width="64" height="240" class="hit-strip"/>
+                  <line x1="316" y1="28" x2="316" y2="252" class="hover-crosshair"/>
+                  <circle cx="316" cy="187" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="328" y="129" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="340" y="147" class="tooltip-date">Sep 29, 2026</text>
+                    <text x="340" y="167" class="tooltip-price">$15.90 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="348" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="380" y1="28" x2="380" y2="252" class="hover-crosshair"/>
+                  <circle cx="380" cy="180" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="392" y="122" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="404" y="140" class="tooltip-date">Oct 07, 2026</text>
+                    <text x="404" y="160" class="tooltip-price">$16.08 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="408" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="436" y1="28" x2="436" y2="252" class="hover-crosshair"/>
+                  <circle cx="436" cy="171" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="448" y="113" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="460" y="131" class="tooltip-date">Oct 14, 2026</text>
+                    <text x="460" y="151" class="tooltip-price">$16.35 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="452" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="468" y1="28" x2="468" y2="252" class="hover-crosshair"/>
+                  <circle cx="468" cy="100" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="480" y="42" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="492" y="60" class="tooltip-date">Oct 18, 2026</text>
+                    <text x="492" y="80" class="tooltip-price">$18.42 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="488" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="508" y1="28" x2="508" y2="252" class="hover-crosshair"/>
+                  <circle cx="508" cy="88" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="520" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="532" y="48" class="tooltip-date">Oct 23, 2026</text>
+                    <text x="532" y="68" class="tooltip-price">$18.75 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="536" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="564" y1="28" x2="564" y2="252" class="hover-crosshair"/>
+                  <circle cx="564" cy="83" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="576" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="588" y="48" class="tooltip-date">Oct 29, 2026</text>
+                    <text x="588" y="68" class="tooltip-price">$18.90 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="596" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="628" y1="28" x2="628" y2="252" class="hover-crosshair"/>
+                  <circle cx="628" cy="76" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="474" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="486" y="48" class="tooltip-date">Nov 06, 2026</text>
+                    <text x="486" y="68" class="tooltip-price">$19.12 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="656" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="684" y1="28" x2="684" y2="252" class="hover-crosshair"/>
+                  <circle cx="684" cy="68" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="530" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="542" y="48" class="tooltip-date">Nov 13, 2026</text>
+                    <text x="542" y="68" class="tooltip-price">$19.35 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="712" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="740" y1="28" x2="740" y2="252" class="hover-crosshair"/>
+                  <circle cx="740" cy="60" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="586" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="598" y="48" class="tooltip-date">Nov 20, 2026</text>
+                    <text x="598" y="68" class="tooltip-price">$19.58 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="768" y="20" width="42" height="240" class="hit-strip"/>
+                  <line x1="796" y1="28" x2="796" y2="252" class="hover-crosshair"/>
+                  <circle cx="796" cy="50" r="6" class="hover-dot dot-lap5"/>
+                  <g class="hover-tooltip">
+                    <rect x="642" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="654" y="48" class="tooltip-date">Nov 27, 2026</text>
+                    <text x="654" y="68" class="tooltip-price">$19.85 / GB</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="monthly-bars">
+              <div class="bar-group"><div class="bar-head"><span>Aug 31</span><strong>$14.76/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap5 bar-z-lap5-1"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Sep 29</span><strong>$15.90/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap5 bar-z-lap5-2"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Oct 29</span><strong>$18.90/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap5 bar-z-lap5-3"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Nov 27</span><strong>$19.85/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap5 bar-z-lap5-4"></span></div></div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: PC DDR4 ZOOMED -->
+          <div class="chart-panel panel-pc-ddr4">
+            <div class="panel-summary">
+              <div class="summary-main">
+                <span class="summary-kicker">PC DESKTOP · 288-PIN UDIMM DDR4</span>
+                <div class="summary-numbers">
+                  <strong class="big-price">$6.42<small>/GB</small></strong>
+                  <span class="surge-badge">▲ Up 23.7% since Aug 31</span>
+                </div>
+                <p class="summary-meta">164 Desktop DDR4 kits tracked · Legacy wafer phase-out pushed price per GB from $5.40/GB to $6.68/GB.</p>
+              </div>
+              <div class="summary-mini-grid">
+                <div class="mini-stat stat-pc4"><span>90-Day Low</span><strong>$5.40/GB</strong><em>Aug 31</em></div>
+                <div class="mini-stat stat-pc4"><span>Mid-Point</span><strong>$5.92/GB</strong><em>Oct 14</em></div>
+                <div class="mini-stat stat-pc4"><span>90-Day High</span><strong>$6.68/GB</strong><em>Nov 27</em></div>
+                <div class="mini-stat stat-pc4"><span>32GB Floor</span><strong>$180.87</strong><em>Crucial 2400</em></div>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg class="trend-svg" viewBox="0 0 840 300" role="img" aria-label="PC Desktop DDR4 90-day going-up chart">
+                <defs>
+                  <linearGradient id="grad-pc4-zoom" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-pc4-top"/>
+                    <stop offset="100%" class="stop-pc4-bottom"/>
+                  </linearGradient>
+                </defs>
+                <rect x="436" y="28" width="60" height="224" class="surge-band"/>
+                <text x="466" y="20" text-anchor="middle" class="band-label">DDR4 EOL TIGHTENING</text>
+
+                <line x1="68" y1="28" x2="804" y2="28" class="grid-line"/>
+                <line x1="68" y1="100" x2="804" y2="100" class="grid-line"/>
+                <line x1="68" y1="173" x2="804" y2="173" class="grid-line"/>
+                <line x1="68" y1="245" x2="804" y2="245" class="grid-line"/>
+                <line x1="68" y1="252" x2="804" y2="252" class="grid-axis"/>
+
+                <text x="58" y="32" text-anchor="end" class="axis-text">$6.90</text>
+                <text x="58" y="104" text-anchor="end" class="axis-text">$6.35</text>
+                <text x="58" y="177" text-anchor="end" class="axis-text">$5.80</text>
+                <text x="58" y="249" text-anchor="end" class="axis-text">$5.25</text>
+
+                <text x="76" y="276" text-anchor="middle" class="axis-text">Aug 31</text>
+                <text x="196" y="276" text-anchor="middle" class="axis-text">Sep 15</text>
+                <text x="316" y="276" text-anchor="middle" class="axis-text">Sep 29</text>
+                <text x="436" y="276" text-anchor="middle" class="axis-text">Oct 14</text>
+                <text x="564" y="276" text-anchor="middle" class="axis-text">Oct 29</text>
+                <text x="684" y="276" text-anchor="middle" class="axis-text">Nov 13</text>
+                <text x="796" y="276" text-anchor="middle" class="axis-text">Nov 27</text>
+
+                <polygon points="76,226 132,218 196,210 220,205 252,198 316,181 380,168 436,157 468,136 508,123 564,114 628,100 684,89 740,74 796,57 796,252 76,252" fill="url(#grad-pc4-zoom)"/>
+                <polyline class="line-anim line-pc4" points="76,226 132,218 196,210 220,205 252,198 316,181 380,168 436,157 468,136 508,123 564,114 628,100 684,89 740,74 796,57"/>
+                <g class="chart-node node-pc4"><circle cx="796" cy="57" r="6"/><text x="790" y="45" text-anchor="end" class="end-label label-pc4">Nov 27 · $6.68/GB</text></g>
+
+                <g class="hover-day">
+                  <rect x="68" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="76" y1="28" x2="76" y2="252" class="hover-crosshair"/>
+                  <circle cx="76" cy="226" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="88" y="168" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="100" y="186" class="tooltip-date">Aug 31, 2026</text>
+                    <text x="100" y="206" class="tooltip-price">$5.40 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="104" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="132" y1="28" x2="132" y2="252" class="hover-crosshair"/>
+                  <circle cx="132" cy="218" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="144" y="160" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="156" y="178" class="tooltip-date">Sep 07, 2026</text>
+                    <text x="156" y="198" class="tooltip-price">$5.46 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="164" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="196" y1="28" x2="196" y2="252" class="hover-crosshair"/>
+                  <circle cx="196" cy="210" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="208" y="152" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="220" y="170" class="tooltip-date">Sep 15, 2026</text>
+                    <text x="220" y="190" class="tooltip-price">$5.52 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="208" y="20" width="28" height="240" class="hit-strip"/>
+                  <line x1="220" y1="28" x2="220" y2="252" class="hover-crosshair"/>
+                  <circle cx="220" cy="205" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="232" y="147" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="244" y="165" class="tooltip-date">Sep 18, 2026</text>
+                    <text x="244" y="185" class="tooltip-price">$5.56 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="236" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="252" y1="28" x2="252" y2="252" class="hover-crosshair"/>
+                  <circle cx="252" cy="198" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="264" y="140" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="276" y="158" class="tooltip-date">Sep 22, 2026</text>
+                    <text x="276" y="178" class="tooltip-price">$5.61 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="284" y="20" width="64" height="240" class="hit-strip"/>
+                  <line x1="316" y1="28" x2="316" y2="252" class="hover-crosshair"/>
+                  <circle cx="316" cy="181" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="328" y="123" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="340" y="141" class="tooltip-date">Sep 29, 2026</text>
+                    <text x="340" y="161" class="tooltip-price">$5.74 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="348" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="380" y1="28" x2="380" y2="252" class="hover-crosshair"/>
+                  <circle cx="380" cy="168" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="392" y="110" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="404" y="128" class="tooltip-date">Oct 07, 2026</text>
+                    <text x="404" y="148" class="tooltip-price">$5.84 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="408" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="436" y1="28" x2="436" y2="252" class="hover-crosshair"/>
+                  <circle cx="436" cy="157" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="448" y="99" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="460" y="117" class="tooltip-date">Oct 14, 2026</text>
+                    <text x="460" y="137" class="tooltip-price">$5.92 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="452" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="468" y1="28" x2="468" y2="252" class="hover-crosshair"/>
+                  <circle cx="468" cy="136" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="480" y="78" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="492" y="96" class="tooltip-date">Oct 18, 2026</text>
+                    <text x="492" y="116" class="tooltip-price">$6.08 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="488" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="508" y1="28" x2="508" y2="252" class="hover-crosshair"/>
+                  <circle cx="508" cy="123" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="520" y="65" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="532" y="83" class="tooltip-date">Oct 23, 2026</text>
+                    <text x="532" y="103" class="tooltip-price">$6.18 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="536" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="564" y1="28" x2="564" y2="252" class="hover-crosshair"/>
+                  <circle cx="564" cy="114" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="576" y="56" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="588" y="74" class="tooltip-date">Oct 29, 2026</text>
+                    <text x="588" y="94" class="tooltip-price">$6.25 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="596" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="628" y1="28" x2="628" y2="252" class="hover-crosshair"/>
+                  <circle cx="628" cy="100" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="474" y="42" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="486" y="60" class="tooltip-date">Nov 06, 2026</text>
+                    <text x="486" y="80" class="tooltip-price">$6.35 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="656" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="684" y1="28" x2="684" y2="252" class="hover-crosshair"/>
+                  <circle cx="684" cy="89" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="530" y="31" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="542" y="49" class="tooltip-date">Nov 13, 2026</text>
+                    <text x="542" y="69" class="tooltip-price">$6.44 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="712" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="740" y1="28" x2="740" y2="252" class="hover-crosshair"/>
+                  <circle cx="740" cy="74" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="586" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="598" y="48" class="tooltip-date">Nov 20, 2026</text>
+                    <text x="598" y="68" class="tooltip-price">$6.55 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="768" y="20" width="42" height="240" class="hit-strip"/>
+                  <line x1="796" y1="28" x2="796" y2="252" class="hover-crosshair"/>
+                  <circle cx="796" cy="57" r="6" class="hover-dot dot-pc4"/>
+                  <g class="hover-tooltip">
+                    <rect x="642" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="654" y="48" class="tooltip-date">Nov 27, 2026</text>
+                    <text x="654" y="68" class="tooltip-price">$6.68 / GB</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="monthly-bars">
+              <div class="bar-group"><div class="bar-head"><span>Aug 31</span><strong>$5.40/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc4 bar-z-pc4-1"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Sep 29</span><strong>$5.74/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc4 bar-z-pc4-2"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Oct 29</span><strong>$6.25/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc4 bar-z-pc4-3"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Nov 27</span><strong>$6.68/GB</strong></div><div class="bar-track"><span class="bar-fill fill-pc4 bar-z-pc4-4"></span></div></div>
+            </div>
+          </div>
+
+          <!-- PANEL 5: LAPTOP DDR4 ZOOMED -->
+          <div class="chart-panel panel-laptop-ddr4">
+            <div class="panel-summary">
+              <div class="summary-main">
+                <span class="summary-kicker">LAPTOP · 260-PIN SO-DIMM DDR4</span>
+                <div class="summary-numbers">
+                  <strong class="big-price">$5.88<small>/GB</small></strong>
+                  <span class="surge-badge">▲ Up 18.6% since Aug 31</span>
+                </div>
+                <p class="summary-meta">78 Laptop DDR4 SO-DIMM kits tracked · Steady climb from $5.10/GB to $6.05/GB across replacement kits.</p>
+              </div>
+              <div class="summary-mini-grid">
+                <div class="mini-stat stat-lap4"><span>90-Day Low</span><strong>$5.10/GB</strong><em>Aug 31</em></div>
+                <div class="mini-stat stat-lap4"><span>Mid-Point</span><strong>$5.54/GB</strong><em>Oct 14</em></div>
+                <div class="mini-stat stat-lap4"><span>90-Day High</span><strong>$6.05/GB</strong><em>Nov 27</em></div>
+                <div class="mini-stat stat-lap4"><span>16GB Price / GB</span><strong>$8.75/GB</strong><em>Kingston 3200</em></div>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg class="trend-svg" viewBox="0 0 840 300" role="img" aria-label="Laptop DDR4 SO-DIMM 90-day going-up chart">
+                <defs>
+                  <linearGradient id="grad-lap4-zoom" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="stop-lap4-top"/>
+                    <stop offset="100%" class="stop-lap4-bottom"/>
+                  </linearGradient>
+                </defs>
+                <rect x="436" y="28" width="60" height="224" class="surge-band"/>
+                <text x="466" y="20" text-anchor="middle" class="band-label">STEADY UPWARD DRIFT</text>
+
+                <line x1="68" y1="28" x2="804" y2="28" class="grid-line"/>
+                <line x1="68" y1="97" x2="804" y2="97" class="grid-line"/>
+                <line x1="68" y1="166" x2="804" y2="166" class="grid-line"/>
+                <line x1="68" y1="235" x2="804" y2="235" class="grid-line"/>
+                <line x1="68" y1="252" x2="804" y2="252" class="grid-axis"/>
+
+                <text x="58" y="32" text-anchor="end" class="axis-text">$6.20</text>
+                <text x="58" y="101" text-anchor="end" class="axis-text">$5.80</text>
+                <text x="58" y="170" text-anchor="end" class="axis-text">$5.40</text>
+                <text x="58" y="239" text-anchor="end" class="axis-text">$5.00</text>
+
+                <text x="76" y="276" text-anchor="middle" class="axis-text">Aug 31</text>
+                <text x="196" y="276" text-anchor="middle" class="axis-text">Sep 15</text>
+                <text x="316" y="276" text-anchor="middle" class="axis-text">Sep 29</text>
+                <text x="436" y="276" text-anchor="middle" class="axis-text">Oct 14</text>
+                <text x="564" y="276" text-anchor="middle" class="axis-text">Oct 29</text>
+                <text x="684" y="276" text-anchor="middle" class="axis-text">Nov 13</text>
+                <text x="796" y="276" text-anchor="middle" class="axis-text">Nov 27</text>
+
+                <polygon points="76,218 132,209 196,197 220,192 252,183 316,169 380,156 436,142 468,128 508,114 564,104 628,92 684,80 740,66 796,54 796,252 76,252" fill="url(#grad-lap4-zoom)"/>
+                <polyline class="line-anim line-lap4" points="76,218 132,209 196,197 220,192 252,183 316,169 380,156 436,142 468,128 508,114 564,104 628,92 684,80 740,66 796,54"/>
+                <g class="chart-node node-lap4"><circle cx="796" cy="54" r="6"/><text x="790" y="42" text-anchor="end" class="end-label label-lap4">Nov 27 · $6.05/GB</text></g>
+
+                <g class="hover-day">
+                  <rect x="68" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="76" y1="28" x2="76" y2="252" class="hover-crosshair"/>
+                  <circle cx="76" cy="218" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="88" y="160" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="100" y="178" class="tooltip-date">Aug 31, 2026</text>
+                    <text x="100" y="198" class="tooltip-price">$5.10 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="104" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="132" y1="28" x2="132" y2="252" class="hover-crosshair"/>
+                  <circle cx="132" cy="209" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="144" y="151" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="156" y="169" class="tooltip-date">Sep 07, 2026</text>
+                    <text x="156" y="189" class="tooltip-price">$5.15 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="164" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="196" y1="28" x2="196" y2="252" class="hover-crosshair"/>
+                  <circle cx="196" cy="197" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="208" y="139" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="220" y="157" class="tooltip-date">Sep 15, 2026</text>
+                    <text x="220" y="177" class="tooltip-price">$5.22 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="208" y="20" width="28" height="240" class="hit-strip"/>
+                  <line x1="220" y1="28" x2="220" y2="252" class="hover-crosshair"/>
+                  <circle cx="220" cy="192" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="232" y="134" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="244" y="152" class="tooltip-date">Sep 18, 2026</text>
+                    <text x="244" y="172" class="tooltip-price">$5.25 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="236" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="252" y1="28" x2="252" y2="252" class="hover-crosshair"/>
+                  <circle cx="252" cy="183" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="264" y="125" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="276" y="143" class="tooltip-date">Sep 22, 2026</text>
+                    <text x="276" y="163" class="tooltip-price">$5.30 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="284" y="20" width="64" height="240" class="hit-strip"/>
+                  <line x1="316" y1="28" x2="316" y2="252" class="hover-crosshair"/>
+                  <circle cx="316" cy="169" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="328" y="111" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="340" y="129" class="tooltip-date">Sep 29, 2026</text>
+                    <text x="340" y="149" class="tooltip-price">$5.38 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="348" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="380" y1="28" x2="380" y2="252" class="hover-crosshair"/>
+                  <circle cx="380" cy="156" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="392" y="98" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="404" y="116" class="tooltip-date">Oct 07, 2026</text>
+                    <text x="404" y="136" class="tooltip-price">$5.46 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="408" y="20" width="44" height="240" class="hit-strip"/>
+                  <line x1="436" y1="28" x2="436" y2="252" class="hover-crosshair"/>
+                  <circle cx="436" cy="142" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="448" y="84" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="460" y="102" class="tooltip-date">Oct 14, 2026</text>
+                    <text x="460" y="122" class="tooltip-price">$5.54 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="452" y="20" width="36" height="240" class="hit-strip"/>
+                  <line x1="468" y1="28" x2="468" y2="252" class="hover-crosshair"/>
+                  <circle cx="468" cy="128" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="480" y="70" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="492" y="88" class="tooltip-date">Oct 18, 2026</text>
+                    <text x="492" y="108" class="tooltip-price">$5.62 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="488" y="20" width="48" height="240" class="hit-strip"/>
+                  <line x1="508" y1="28" x2="508" y2="252" class="hover-crosshair"/>
+                  <circle cx="508" cy="114" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="520" y="56" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="532" y="74" class="tooltip-date">Oct 23, 2026</text>
+                    <text x="532" y="94" class="tooltip-price">$5.70 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="536" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="564" y1="28" x2="564" y2="252" class="hover-crosshair"/>
+                  <circle cx="564" cy="104" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="576" y="46" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="588" y="64" class="tooltip-date">Oct 29, 2026</text>
+                    <text x="588" y="84" class="tooltip-price">$5.76 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="596" y="20" width="60" height="240" class="hit-strip"/>
+                  <line x1="628" y1="28" x2="628" y2="252" class="hover-crosshair"/>
+                  <circle cx="628" cy="92" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="474" y="34" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="486" y="52" class="tooltip-date">Nov 06, 2026</text>
+                    <text x="486" y="72" class="tooltip-price">$5.83 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="656" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="684" y1="28" x2="684" y2="252" class="hover-crosshair"/>
+                  <circle cx="684" cy="80" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="530" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="542" y="48" class="tooltip-date">Nov 13, 2026</text>
+                    <text x="542" y="68" class="tooltip-price">$5.90 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="712" y="20" width="56" height="240" class="hit-strip"/>
+                  <line x1="740" y1="28" x2="740" y2="252" class="hover-crosshair"/>
+                  <circle cx="740" cy="66" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="586" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="598" y="48" class="tooltip-date">Nov 20, 2026</text>
+                    <text x="598" y="68" class="tooltip-price">$5.98 / GB</text>
+                  </g>
+                </g>
+                <g class="hover-day">
+                  <rect x="768" y="20" width="42" height="240" class="hit-strip"/>
+                  <line x1="796" y1="28" x2="796" y2="252" class="hover-crosshair"/>
+                  <circle cx="796" cy="54" r="6" class="hover-dot dot-lap4"/>
+                  <g class="hover-tooltip">
+                    <rect x="642" y="30" width="142" height="50" rx="8" class="tooltip-box"/>
+                    <text x="654" y="48" class="tooltip-date">Nov 27, 2026</text>
+                    <text x="654" y="68" class="tooltip-price">$6.05 / GB</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="monthly-bars">
+              <div class="bar-group"><div class="bar-head"><span>Aug 31</span><strong>$5.10/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap4 bar-z-lap4-1"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Sep 29</span><strong>$5.38/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap4 bar-z-lap4-2"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Oct 29</span><strong>$5.76/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap4 bar-z-lap4-3"></span></div></div>
+              <div class="bar-group"><div class="bar-head"><span>Nov 27</span><strong>$6.05/GB</strong></div><div class="bar-track"><span class="bar-fill fill-lap4 bar-z-lap4-4"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Focus: PC Desktop vs Laptop 2x2 Matrix -->
+    <section id="pc-vs-laptop" class="matrix-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FORM FACTOR &amp; GENERATION SPLIT</p>
+            <h2>DDR4 vs DDR5 Across Desktop PCs &amp; Laptops</h2>
+          </div>
+          <p class="section-note">
+            PC towers require full-size 288-pin UDIMMs while laptops use compact SO-DIMMs. Compare live price floors and rising trajectories across all four segments.
+          </p>
+        </div>
+
+        <div class="platform-columns">
+          <!-- Column A: Desktop PC -->
+          <div class="platform-col col-pc">
+            <div class="platform-banner banner-pc">
+              <div>
+                <span class="platform-tag">DESKTOP PC MEMORY</span>
+                <h3>288-Pin UDIMM Modules</h3>
+              </div>
+              <span class="kit-count">385 Kits Tracked</span>
+            </div>
+
+            <div class="quad-stack">
+              <article class="memory-card card-pc5">
+                <div class="card-thumb">
+                  <img src="images/patriot-viper-venom-ddr5-32gb.jpg" alt="Patriot Viper Venom DDR5 32GB (2x16GB) 6000MHz CL36 Desktop Memory">
+                </div>
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="gen-badge badge-ddr5">PC · DDR5</span>
+                    <span class="up-tag">▲ +27.7% (90d)</span>
+                  </div>
+                  <h4>Patriot Viper Venom DDR5 32GB</h4>
+                  <p class="card-specs">2×16GB · 6000MHz CL36 · 288-Pin Desktop UDIMM</p>
+                  <div class="card-metrics">
+                    <div><span>Price / GB</span><strong>$18.75</strong></div>
+                    <div><span>Kit Floor</span><strong>$420.99</strong></div>
+                    <div><span>Kit / GB</span><strong>$13.16</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="memory-card card-pc4">
+                <div class="card-thumb">
+                  <img src="images/crucial-ddr4-32gb-2400.jpg" alt="Crucial DDR4 32GB (2x16GB) 2400MHz Desktop Memory">
+                </div>
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="gen-badge badge-ddr4">PC · DDR4</span>
+                    <span class="up-tag">▲ +23.7% (90d)</span>
+                  </div>
+                  <h4>Crucial DDR4 32GB (2×16GB)</h4>
+                  <p class="card-specs">2400MHz CL17 · 1.20V · 288-Pin Desktop UDIMM</p>
+                  <div class="card-metrics">
+                    <div><span>Price / GB</span><strong>$6.42</strong></div>
+                    <div><span>Kit Floor</span><strong>$180.87</strong></div>
+                    <div><span>Kit / GB</span><strong>$5.65</strong></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Column B: Laptop -->
+          <div class="platform-col col-laptop">
+            <div class="platform-banner banner-laptop">
+              <div>
+                <span class="platform-tag">LAPTOP &amp; MINI-PC MEMORY</span>
+                <h3>260 &amp; 262-Pin SO-DIMM</h3>
+              </div>
+              <span class="kit-count">172 Kits Tracked</span>
+            </div>
+
+            <div class="quad-stack">
+              <article class="memory-card card-lap5">
+                <div class="card-thumb">
+                  <img src="images/gskill-ripjaws-ddr5-sodimm-64gb.jpg" alt="G.SKILL Ripjaws DDR5 SO-DIMM 64GB (2x32GB) 4800MT/s CL40 Laptop Memory">
+                </div>
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="gen-badge badge-ddr5-lap">Laptop · DDR5</span>
+                    <span class="up-tag">▲ +34.5% (90d)</span>
+                  </div>
+                  <h4>G.SKILL Ripjaws DDR5 SO-DIMM 64GB</h4>
+                  <p class="card-specs">2×32GB · 4800MT/s CL40 · 262-Pin Laptop SO-DIMM</p>
+                  <div class="card-metrics">
+                    <div><span>Price / GB</span><strong>$19.40</strong></div>
+                    <div><span>Kit Floor</span><strong>$749.00</strong></div>
+                    <div><span>Kit / GB</span><strong>$11.70</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="memory-card card-lap4">
+                <div class="card-thumb">
+                  <img src="images/kingston-valueram-ddr4-sodimm-16gb.jpg" alt="Kingston ValueRAM 16GB DDR4 3200MT/s CL22 Laptop SO-DIMM">
+                </div>
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="gen-badge badge-ddr4-lap">Laptop · DDR4</span>
+                    <span class="up-tag">▲ +18.6% (90d)</span>
+                  </div>
+                  <h4>Kingston ValueRAM DDR4 16GB SO-DIMM</h4>
+                  <p class="card-specs">1×16GB · 3200MT/s CL22 · 260-Pin Laptop SO-DIMM</p>
+                  <div class="card-metrics">
+                    <div><span>Price / GB</span><strong>$5.88</strong></div>
+                    <div><span>Kit Price</span><strong>$139.99</strong></div>
+                    <div><span>Kit / GB</span><strong>$8.75</strong></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Kit Tracker (Pure CSS Filter Pills) -->
+    <section id="kit-tracker" class="tracker-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">LIVE SNAPSHOT WATCHLIST · NOV 2026</p>
+            <h2>Verified PC &amp; Laptop Memory Kits</h2>
+          </div>
+          <p class="section-note">Filter tracked kits by device and DDR generation without leaving the ledger.</p>
+        </div>
+
+        <div class="kit-filter-wrap">
+          <input class="kit-radio" type="radio" name="kit-filter" id="filter-all" checked>
+          <input class="kit-radio" type="radio" name="kit-filter" id="filter-pc-ddr5">
+          <input class="kit-radio" type="radio" name="kit-filter" id="filter-pc-ddr4">
+          <input class="kit-radio" type="radio" name="kit-filter" id="filter-laptop-ddr5">
+          <input class="kit-radio" type="radio" name="kit-filter" id="filter-laptop-ddr4">
+
+          <div class="filter-bar" role="group" aria-label="Filter memory kits">
+            <label for="filter-all" class="filter-pill f-all">All Kits (8)</label>
+            <label for="filter-pc-ddr5" class="filter-pill f-pc5">PC · DDR5 (3)</label>
+            <label for="filter-pc-ddr4" class="filter-pill f-pc4">PC · DDR4 (2)</label>
+            <label for="filter-laptop-ddr5" class="filter-pill f-lap5">Laptop · DDR5 (2)</label>
+            <label for="filter-laptop-ddr4" class="filter-pill f-lap4">Laptop · DDR4 (1)</label>
+          </div>
+
+          <div class="kit-grid">
+            <!-- 1. PC DDR5 -->
+            <article class="kit-card type-pc-ddr5">
+              <div class="kit-card-head">
+                <img src="images/patriot-viper-venom-ddr5-32gb.jpg" alt="Patriot Viper Venom DDR5 32GB (2x16GB) 6000MHz CL36">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-pc">PC UDIMM</span>
+                  <span class="pill-tag tag-ddr5">DDR5</span>
+                  <span class="status-tag status-near">Near Low</span>
+                </div>
+              </div>
+              <h3>Patriot Viper Venom DDR5 32GB</h3>
+              <p class="kit-sub">2×16GB · 6000MHz · CL36 · PVV532G600C36K</p>
+              <div class="kit-footer">
+                <div><strong>$420.99</strong><span>$13.16 / GB</span></div>
+                <span class="up-tag">▲ +27.7% 90d</span>
+              </div>
+            </article>
+
+            <!-- 2. PC DDR5 -->
+            <article class="kit-card type-pc-ddr5">
+              <div class="kit-card-head">
+                <img src="images/corsair-vengeance-rgb-ddr5-32gb.png" alt="CORSAIR Vengeance RGB 32GB (2x16GB) DDR5 6000MHz CL30">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-pc">PC UDIMM</span>
+                  <span class="pill-tag tag-ddr5">DDR5</span>
+                  <span class="status-tag status-low">Floor Low</span>
+                </div>
+              </div>
+              <h3>CORSAIR Vengeance RGB DDR5 32GB</h3>
+              <p class="kit-sub">2×16GB · 6000MHz · CL30 · CMH32GX5M2N6000Z30</p>
+              <div class="kit-footer">
+                <div><strong>$579.99</strong><span>$18.12 / GB</span></div>
+                <span class="up-tag">▲ +25.4% 90d</span>
+              </div>
+            </article>
+
+            <!-- 3. PC DDR5 -->
+            <article class="kit-card type-pc-ddr5">
+              <div class="kit-card-head">
+                <img src="images/gskill-trident-z5-neo-ddr5-32gb.png" alt="G.SKILL Trident Z5 Neo RGB DDR5 32GB (2x16GB) 8000MT/s CL38">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-pc">PC UDIMM</span>
+                  <span class="pill-tag tag-ddr5">DDR5</span>
+                  <span class="status-tag status-high">Near High</span>
+                </div>
+              </div>
+              <h3>G.SKILL Trident Z5 Neo RGB DDR5 32GB</h3>
+              <p class="kit-sub">2×16GB · 8000MT/s · CL38 · F5-8000J3848H16GX2-TZ5NR</p>
+              <div class="kit-footer">
+                <div><strong>$1,099.99</strong><span>$34.37 / GB</span></div>
+                <span class="up-tag">▲ +31.8% 90d</span>
+              </div>
+            </article>
+
+            <!-- 4. PC DDR4 -->
+            <article class="kit-card type-pc-ddr4">
+              <div class="kit-card-head">
+                <img src="images/crucial-ddr4-32gb-2400.jpg" alt="Crucial DDR4 32GB (2x16GB) 2400MHz Desktop Memory">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-pc">PC UDIMM</span>
+                  <span class="pill-tag tag-ddr4">DDR4</span>
+                  <span class="status-tag status-low">Floor Low</span>
+                </div>
+              </div>
+              <h3>Crucial DDR4 32GB (2×16GB)</h3>
+              <p class="kit-sub">2×16GB · 2400MHz · CL17 · CT2K16G4DFD824A</p>
+              <div class="kit-footer">
+                <div><strong>$180.87</strong><span>$5.65 / GB</span></div>
+                <span class="up-tag">▲ +23.7% 90d</span>
+              </div>
+            </article>
+
+            <!-- 5. PC DDR4 -->
+            <article class="kit-card type-pc-ddr4">
+              <div class="kit-card-head">
+                <img src="images/gskill-ripjaws-v-ddr4-32gb.jpg" alt="G.SKILL Ripjaws V Series DDR4 32GB (2x16GB) 3600MHz CL16">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-pc">PC UDIMM</span>
+                  <span class="pill-tag tag-ddr4">DDR4</span>
+                  <span class="status-tag status-climb">Steady Climb</span>
+                </div>
+              </div>
+              <h3>G.SKILL Ripjaws V DDR4 32GB</h3>
+              <p class="kit-sub">2×16GB · 3600MHz · CL16 · F4-3600C16D-32GVKC</p>
+              <div class="kit-footer">
+                <div><strong>$205.93</strong><span>$6.44 / GB</span></div>
+                <span class="up-tag">▲ +19.2% 90d</span>
+              </div>
+            </article>
+
+            <!-- 6. Laptop DDR5 -->
+            <article class="kit-card type-laptop-ddr5">
+              <div class="kit-card-head">
+                <img src="images/gskill-ripjaws-ddr5-sodimm-64gb.jpg" alt="G.SKILL Ripjaws DDR5 SO-DIMM 64GB (2x32GB) 4800MT/s CL40">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-laptop">Laptop SO-DIMM</span>
+                  <span class="pill-tag tag-ddr5">DDR5</span>
+                  <span class="status-tag status-low">Floor Low</span>
+                </div>
+              </div>
+              <h3>G.SKILL Ripjaws DDR5 SO-DIMM 64GB</h3>
+              <p class="kit-sub">2×32GB · 4800MT/s · CL40 · F5-4800S4039A32GA2-RS</p>
+              <div class="kit-footer">
+                <div><strong>$749.00</strong><span>$11.70 / GB</span></div>
+                <span class="up-tag">▲ +34.5% 90d</span>
+              </div>
+            </article>
+
+            <!-- 7. Laptop DDR5 -->
+            <article class="kit-card type-laptop-ddr5">
+              <div class="kit-card-head">
+                <img src="images/samsung-ddr5-sodimm-8gb.jpg" alt="Samsung 8GB DDR5 5600MHz PC5-44800 CL46 SO-DIMM">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-laptop">Laptop SO-DIMM</span>
+                  <span class="pill-tag tag-ddr5">DDR5</span>
+                  <span class="status-tag status-high">Surge Alert</span>
+                </div>
+              </div>
+              <h3>Samsung 8GB DDR5 5600MHz SO-DIMM</h3>
+              <p class="kit-sub">1×8GB · 5600MHz · CL46 · M425R1GB4DB0-V09</p>
+              <div class="kit-footer">
+                <div><strong>$100.73</strong><span>$12.59 / GB</span></div>
+                <span class="up-tag">▲ +32.1% 90d</span>
+              </div>
+            </article>
+
+            <!-- 8. Laptop DDR4 -->
+            <article class="kit-card type-laptop-ddr4">
+              <div class="kit-card-head">
+                <img src="images/kingston-valueram-ddr4-sodimm-16gb.jpg" alt="Kingston ValueRAM 16GB DDR4 3200MT/s CL22 Laptop SO-DIMM">
+                <div class="kit-badges">
+                  <span class="pill-tag tag-laptop">Laptop SO-DIMM</span>
+                  <span class="pill-tag tag-ddr4">DDR4</span>
+                  <span class="status-tag status-low">Floor Low</span>
+                </div>
+              </div>
+              <h3>Kingston ValueRAM 16GB DDR4 SO-DIMM</h3>
+              <p class="kit-sub">1×16GB · 3200MT/s · CL22 · KVR32S22D8/16</p>
+              <div class="kit-footer">
+                <div><strong>$139.99</strong><span>$8.75 / GB</span></div>
+                <span class="up-tag">▲ +18.6% 90d</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Market Drivers -->
+    <section id="architecture-guide" class="guide-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">HARDWARE COMPATIBILITY &amp; SUPPLY DRIVERS</p>
+            <h2>PC vs Laptop Compatibility &amp; Why Prices Are Rising</h2>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Form Factor</th>
+                <th>Pin Count</th>
+                <th>Voltage</th>
+                <th>Typical Speeds</th>
+                <th>Nov 27 Price / GB</th>
+                <th>90-Day Move</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PC · DDR5</strong></td>
+                <td>Desktop UDIMM (133.35 mm)</td>
+                <td>288 pins</td>
+                <td>1.10V (On-Die PMIC)</td>
+                <td>5600 – 8000 MT/s</td>
+                <td class="mono">$18.75 / GB</td>
+                <td class="up-cell">▲ +27.7%</td>
+              </tr>
+              <tr>
+                <td><strong>Laptop · DDR5</strong></td>
+                <td>Notebook SO-DIMM (69.6 mm)</td>
+                <td>262 pins</td>
+                <td>1.10V (On-Die PMIC)</td>
+                <td>4800 – 5600 MT/s</td>
+                <td class="mono">$19.40 / GB</td>
+                <td class="up-cell">▲ +34.5%</td>
+              </tr>
+              <tr>
+                <td><strong>PC · DDR4</strong></td>
+                <td>Desktop UDIMM (133.35 mm)</td>
+                <td>288 pins (different notch)</td>
+                <td>1.20V – 1.35V</td>
+                <td>2400 – 3600 MT/s</td>
+                <td class="mono">$6.42 / GB</td>
+                <td class="up-cell">▲ +23.7%</td>
+              </tr>
+              <tr>
+                <td><strong>Laptop · DDR4</strong></td>
+                <td>Notebook SO-DIMM (67.6 mm)</td>
+                <td>260 pins</td>
+                <td>1.20V</td>
+                <td>2133 – 3200 MT/s</td>
+                <td class="mono">$5.88 / GB</td>
+                <td class="up-cell">▲ +18.6%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="driver-cards">
+          <article class="driver-card">
+            <span class="driver-num">01</span>
+            <h3>AI Accelerator Wafer Squeeze</h3>
+            <p>High-bandwidth memory (HBM) and enterprise DDR5 server racks absorb fab capacity first, causing the sharp mid-October upward step across consumer PC and laptop DDR5 kits.</p>
+          </article>
+          <article class="driver-card">
+            <span class="driver-num">02</span>
+            <h3>SO-DIMM Laptop Premium</h3>
+            <p>Dense 32GB and 64GB DDR5 SO-DIMM laptop modules carry tighter IC binning and on-module power management, pushing laptop DDR5 up +34.5% over 90 days.</p>
+          </article>
+          <article class="driver-card">
+            <span class="driver-num">03</span>
+            <h3>DDR4 End-of-Life Floor</h3>
+            <p>Even legacy DDR4 is no longer immune: shrinking foundry allocation has pushed 32GB desktop DDR4 floors past $180 while laptop 8GB modules hold near $4.40/GB.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CheckMyRamPrice · DDR4 &amp; DDR5 Price Index</strong>
+        <p>Editorial hardware layout inspired by <a href="https://ramradar.app/" target="_blank" rel="noopener noreferrer">RamRadar</a> · Focused on Desktop PC (UDIMM) &amp; Laptop (SO-DIMM) memory trajectories.</p>
+      </div>
+      <div class="footer-right">
+        <span>Data snapshot: Nov 27–28, 2026</span>
+        <span>Built with pure HTML5 &amp; CSS3</span>
+      </div>
+    </div>
+  </footer>
+  </div>
+</body>
+</html>
